@@ -1,0 +1,8 @@
+# FishDet-M dataset for Ultralytics (YOLO, RT-DETR)
+# Update `path` to your FishDet-M dataset root (YOLO-format images and labels).
+path: /path/to/FishDet-M   # dataset root dir
+train: images/train        # train images (relative to 'path')
+val: images/test           # validation images (relative to 'path')
+
+names:
+  0: Fish

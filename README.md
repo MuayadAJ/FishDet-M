@@ -1,4 +1,4 @@
-# FishDet-M
+# FishDet-M: A Large-Scale Multi-Domain Benchmark for Fish Detection in Challenging Underwater Environments
 
 A large-scale unified benchmark for underwater fish detection.
 
@@ -6,7 +6,11 @@ A large-scale unified benchmark for underwater fish detection.
 
 ## Abstract
 
-Accurate fish detection in underwater imagery is essential for ecological monitoring, aquaculture automation, and robotic perception, but practical deployment is limited by fragmented datasets, heterogeneous imaging conditions, and inconsistent evaluation protocols. FishDet-M unifies 13 publicly available datasets, spanning marine, brackish, occluded, and aquarium scenes, under COCO-style bounding box annotations. We benchmark 28 object detection models, from the YOLOv8 to YOLO12 series to R-CNN and Transformer-based detectors, using mAP, mAP@50, mAP@75, scale-specific AP, latency, and parameter count. A leave-one-source-out evaluation shows that detectors trained on FishDet-M transfer to sources excluded from training, with performance depending on the target source.
+Accurate fish detection in underwater imagery is essential for ecological monitoring, aquaculture automation, and robotic perception. However, practical deployment remains limited by fragmented datasets, heterogeneous imaging conditions, and inconsistent evaluation protocols. To address these gaps, we present *FishDet-M*, a large-scale unified benchmark for fish detection, comprising 13 publicly available datasets spanning diverse aquatic environments including marine, brackish, occluded, and aquarium scenes. All data are harmonized using COCO-style bounding box annotations, enabling consistent evaluation across heterogeneous sources.
+
+We systematically benchmark 28 contemporary object detection models, covering the YOLOv8 to YOLO12 series, as well as R-CNN and Transformer-based models. Evaluations are conducted using standard metrics including mAP, mAP@50, and mAP@75, along with scale-specific metrics (AP<sub>S</sub>, AP<sub>M</sub>, AP<sub>L</sub>) and inference profiling in terms of latency and parameter count. Under default training configurations, results highlight the favorable trade-off between accuracy and efficiency offered by YOLO12x and YOLO11m, while Transformer-based models exhibit reduced performance on small objects. A leave-one-source-out evaluation further shows that detectors trained on FishDet-M transfer to sources excluded from training, with performance depending on the target source, highlighting the value of local validation before ecological deployment.
+
+FishDet-M establishes a standardized and reproducible platform to evaluate fish detection in complex aquatic scenes. All datasets, pretrained models, and evaluation tools are publicly available to facilitate future research in underwater computer vision and ecological monitoring.
 
 ## Highlights
 
@@ -51,6 +55,16 @@ model = YOLO("yolo12/yolo12x.pt")        # RT-DETR: RTDETR("rtdetr/rtdetr-l.pt")
 results = model.predict("image.jpg", imgsz=640)
 ```
 
+Example training configuration: [`configs/ultralytics/train_yolo12l.yaml`](configs/ultralytics/train_yolo12l.yaml). Update the dataset root (`path`) in [`configs/ultralytics/data.yaml`](configs/ultralytics/data.yaml) first.
+
+```bash
+yolo train cfg=configs/ultralytics/train_yolo12l.yaml
+# or, in Python
+python configs/ultralytics/train.py
+```
+
+For more options, see the [Ultralytics documentation](https://docs.ultralytics.com/modes/train/).
+
 ### SuperGradients: YOLO-NAS-L
 
 File: `yolo-nas/yolo_nas_l.pth`
@@ -60,6 +74,14 @@ from super_gradients.training import models
 
 model = models.get("yolo_nas_l", num_classes=1, checkpoint_path="yolo-nas/yolo_nas_l.pth")
 ```
+
+Training script used for FishDet-M: [`configs/yolo_nas/train_yolo_nas_l.py`](configs/yolo_nas/train_yolo_nas_l.py). Point `--dataset-root` to your FishDet-M dataset in YOLO format (`images/` and `labels/` folders).
+
+```bash
+python configs/yolo_nas/train_yolo_nas_l.py --dataset-root /path/to/FishDet-M
+```
+
+For more options, see the [SuperGradients documentation](https://github.com/Deci-AI/super-gradients).
 
 ### MMDetection
 
@@ -76,9 +98,56 @@ The following MMDetection base configs were used.
 | Deformable DETR | `mmdet/def_detr/def_detr.pth` | `deformable-detr_r50_16xb2-50e_coco` |
 | SSDlite | `mmdet/mobilenetv2_ssd/mobilenetv2_ssd.pth` | `ssdlite_mobilenetv2-scratch_8xb24-600e_coco` |
 
-### Training, fine-tuning and evaluation
+The full configs used for FishDet-M are in [`configs/mmdet/`](configs/mmdet/), one per model. Set `data_root` to your FishDet-M COCO dataset folder. Example, from an [MMDetection 3.x](https://github.com/open-mmlab/mmdetection) installation:
 
-Follow the official guides: [Ultralytics](https://docs.ultralytics.com/modes/train/), [MMDetection](https://mmdetection.readthedocs.io/en/latest/user_guides/index.html), and [SuperGradients](https://github.com/Deci-AI/super-gradients).
+```bash
+# train
+python tools/train.py /path/to/FishDet-M/configs/mmdet/faster_rcnn.py
+
+# evaluate a checkpoint
+python tools/test.py /path/to/FishDet-M/configs/mmdet/faster_rcnn.py faster_rcnn.pth
+```
+
+For more options, see the [MMDetection documentation](https://mmdetection.readthedocs.io/en/latest/user_guides/index.html).
+
+## Evaluation
+
+COCO bbox evaluation with pycocotools (`eval/`).
+
+```bash
+pip install pycocotools pandas tqdm matplotlib ultralytics
+```
+
+Run models on a folder of images and evaluate (writes predictions and a results CSV):
+
+```bash
+# YOLO and RT-DETR: every .pt in the models folder
+python eval/eval_ultralytics.py --models-folder models --images test/images --gt test/annotations.json --output results/ultralytics
+```
+
+Per-source evaluation on all 13 sources in one run (expects one image folder and one annotation file per source):
+
+```bash
+# YOLO and RT-DETR
+python eval/eval_ultralytics_per_source.py --models-folder models --images-root test/images --ann-root test/annotations --output results/per_source
+
+# YOLO-NAS-L (needs super-gradients)
+python eval/eval_yolo_nas_per_source.py --checkpoint yolo_nas_l.pth --images-root test/images --ann-root test/annotations --output results/per_source_nas
+```
+
+Evaluate an existing prediction file (COCO results format):
+
+```bash
+python eval/eval_predictions.py --gt test/annotations.json --pred predictions.json
+```
+
+MMDetection models: use MMDetection's built-in evaluation (`tools/test.py` with the COCO metric), see the [MMDetection guide](https://mmdetection.readthedocs.io/en/latest/user_guides/test.html).
+
+Precision-recall curves:
+
+```bash
+python eval/plot_pr_curves.py --pred results/ultralytics/predictions/*_predictions.json --gt test/annotations.json --output results/pr
+```
 
 ## Citation
 
