@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FishDet-M: A Benchmark for Underwater Fish Detection with CLIP-Guided Model Selection">
+  <meta property="og:title" content="FishDet-M: Benchmark for Underwater Fish Detection"/>
+  <meta property="og:description" content="A unified benchmark for robust fish detection across diverse marine domains with CLIP-based model selection."/>
+  <meta property="og:url" content="https://muayadaj.github.io/FishDet-M/"/>
+  <meta property="og:image" content="https://muayadaj.github.io/FishDet-M/static/images/fishdetm_results_grid.png"/>
+  <meta name="twitter:title" content="FishDet-M: CLIP-Guided Fish Detection Benchmark">
+  <meta name="twitter:description" content="FishDet-M unifies 13 datasets, benchmarks 28 models, and includes CLIP-guided semantic model selection.">
+  <meta name="twitter:image" content="https://muayadaj.github.io/FishDet-M/static/images/fishdetm_results_grid.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="FishDet-M, fish detection, underwater benchmark, CLIP model selection, marine monitoring">
+  <title>FishDet-M: Robust Marine Detection Benchmark</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/images/favicon-180.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<section class="hero is-primary is-bold">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h1 class="title is-1">FishDet-M</h1>
+      <h2 class="subtitle is-4">A Unified Benchmark for Underwater Fish Detection with CLIP-Guided Model Selection</h2>
+      <p class="is-size-5 mt-2">
+        <a href="https://www.linkedin.com/in/muayyad-abujabal/" target="_blank">Muayad Abujabal</a>,
+        <a href="https://saadsaoudlyes3.wixsite.com/robotvision" target="_blank">Lyes Saad Saoud</a>,
+        <a href="https://www.linkedin.com/in/irf-hussain/" target="_blank">Irfan Hussain</a>
+      </p>
+      <p class="is-size-6">Khalifa University Center for Autonomous
+Robotic Systems (KUCARS), Abu Dhabi, United Arab Emirates</p>
+
+      <div class="buttons is-centered mt-4">
+        <a class="button is-dark" href="https://arxiv.org/abs/2507.17859" target="_blank">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+        </a>
+        <a class="button is-dark" href="https://github.com/MuayadAJ/FishDet-M" target="_blank">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a class="button is-dark" href="https://zenodo.org/records/16355312" target="_blank">
+          <span class="icon"><i class="fas fa-database"></i></span><span>Dataset</span>
+        </a>
+        <a class="button is-dark" href="https://huggingface.co/datasets/GE9X/FishDet-M" target="_blank">
+          <span class="icon" aria-hidden="true">&#129303;</span><span>Hugging Face</span>
+        </a>
+        <a class="button is-dark" href="https://huggingface.co/GE9X/FishDet-M-Models" target="_blank">
+          <span class="icon"><i class="fas fa-cubes"></i></span><span>Models</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section hero is-light" id="demo">
+  <div class="container">
+    <h2 class="title is-3 has-text-centered">FishDet-M App Demo</h2>
+    <p class="subtitle is-5 has-text-centered mb-5">
+      Interactive walkthrough of the FishDet-M application showcasing detection and dataset visualization capabilities.
+    </p>
+    <div class="columns is-centered is-vcentered">
+      <!-- Enlarged Video Column -->
+      <div class="column is-10 has-text-centered">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          controls 
+          style="width: 90%; height: auto; border-radius: 10px; box-shadow: 0 0 12px rgba(0,0,0,0.3);">
+          <source src="static/videos/FishDetApp.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p class="mt-3 has-text-grey-dark">Live demonstration of FishDet-M's core functionalities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <h2 class="title is-3">Abstract</h2>
+    <p class="content has-text-justified">
+      <strong>FishDet-M</strong> introduces the first unified benchmark for underwater fish detection, combining 13 real-world datasets into a standardized COCO format. It supports robust model evaluation across varying aquatic environments and incorporates CLIP-based semantic guidance for intelligent model selection. The benchmark includes 28 state-of-the-art models, highlighting the superior performance of the YOLOv12 family, especially YOLO12x. FishDet-M enables reproducible research and paves the way for real-time marine monitoring, aquaculture automation, and underwater ecological analysis.
+    </p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <h2 class="title is-3">Detection Performance Across 28 Models</h2>
+    <figure class="image">
+      <img src="static/images/fishdetm_results_grid.png" alt="Detection Results Grid">
+      <figcaption class="has-text-centered mt-2">
+        Detection results from 28 models on four challenging underwater images. Each row shows GT followed by YOLOv8–v12, YNAS, DETR variants, R-CNN family, RetinaNet, FCOS, and MobileNetV2-SSD. Scenarios include camouflaged fish, occlusion, and low-contrast schools.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@article{abujabal2025fishdetm,
+  title={FishDet-M: A Unified Large-Scale Benchmark for Robust Fish Detection and CLIP-Guided Model Selection in Diverse Aquatic Visual Domains},
+  author={Abujabal, Muayad and Saad Saoud, Lyes and Hussain, Irfan},
+  journal={arXiv preprint arXiv:2507.17859},
+  year={2025},
+  doi={10.48550/arXiv.2507.17859}
+}</code></pre>
+  </div>
+</section>
+
+</body>
+</html>
