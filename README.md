@@ -4,6 +4,10 @@ A large-scale unified benchmark for underwater fish detection.
 
 [Project page](https://muayadaj.github.io/FishDet-M/) · [Paper](https://arxiv.org/abs/2507.17859) · [Dataset (Zenodo)](https://zenodo.org/records/16355312) · [Dataset (Hugging Face)](https://huggingface.co/datasets/GE9X/FishDet-M) · [Models](https://huggingface.co/GE9X/FishDet-M-Models)
 
+<p align="center"><img src="static/images/fig_samples.jpg" alt="Example images from FishDet-M" width="800"></p>
+
+<p align="center"><em>Representative examples from FishDet-M illustrating visual diversity and detection challenges, including blurry fish, close-up views, occlusion, dense fish groups, lighting degradation, haze, and small targets.</em></p>
+
 ## Abstract
 
 Accurate fish detection in underwater imagery is essential for ecological monitoring, aquaculture automation, and robotic perception. However, practical deployment remains limited by fragmented datasets, heterogeneous imaging conditions, and inconsistent evaluation protocols. To address these gaps, we present *FishDet-M*, a large-scale unified benchmark for fish detection, comprising 13 publicly available datasets spanning diverse aquatic environments including marine, brackish, occluded, and aquarium scenes. All data are harmonized using COCO-style bounding box annotations, enabling consistent evaluation across heterogeneous sources.
