@@ -149,6 +149,26 @@ Precision-recall curves:
 python eval/plot_pr_curves.py --pred results/ultralytics/predictions/*_predictions.json --gt test/annotations.json --output results/pr
 ```
 
+## Leave-one-source-out (LOSO)
+
+[`configs/loso/loso_sources.csv`](configs/loso/loso_sources.csv) gives the source of each FishDet-M image (`split,file_name,source`). [`configs/loso/make_loso_split.py`](configs/loso/make_loso_split.py) builds the split for one held-out source directly from the FishDet-M release, so there is no need to download the 13 original source datasets one by one:
+
+- `train/`: training images of the other 12 sources (YOLO format)
+- `val/`: the full FishDet-M test split
+- `held_out/`: all images (train, val and test) of the held-out source, with COCO annotations
+
+```bash
+python configs/loso/make_loso_split.py --dataset-root /path/to/FishDet-M --exclude DeepFish --output loso/DeepFish
+
+# train (YOLO12m, as in the paper)
+yolo train model=yolo12m.pt data=loso/DeepFish/data.yaml epochs=100 imgsz=640
+
+# evaluate on the held-out source (put the trained weights in a folder)
+python eval/eval_ultralytics.py --models-folder loso_models --images loso/DeepFish/held_out/images --gt loso/DeepFish/held_out/annotations.json --output results/loso/DeepFish
+```
+
+Sources: AAS, Aquarium, Brackish-MOT, DeepFish, Fish4Knowledge, FishDataset, FishExtend, FishNet, FishVideo, FISH-video, MedFish, TrashCan, UIIS.
+
 ## Citation
 
 ```bibtex
