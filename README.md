@@ -24,7 +24,7 @@ FishDet-M establishes a standardized and reproducible platform to evaluate fish 
 
 A desktop app (PyQt5) for running the FishDet-M YOLO and RT-DETR models on single images or whole folders.
 
-![FishDet-M App: YOLO12x detecting a dense school of fish](static/images/app_screenshot.png)
+<p align="center"><img src="static/images/app_screenshot.png" alt="FishDet-M App: YOLO12x detecting a dense school of fish" width="500"></p>
 
 ```bash
 git clone https://github.com/MuayadAJ/FishDet-M.git
@@ -48,12 +48,16 @@ All checkpoints are on [Hugging Face](https://huggingface.co/GE9X/FishDet-M-Mode
 
 Files: `yolov8/`, `yolov10/`, `yolo11/`, `yolo12/` (n, s, m, l, x), `rtdetr/rtdetr-l.pt`. Input size 640.
 
+**Running inference**
+
 ```python
 from ultralytics import YOLO, RTDETR
 
 model = YOLO("yolo12/yolo12x.pt")        # RT-DETR: RTDETR("rtdetr/rtdetr-l.pt")
 results = model.predict("image.jpg", imgsz=640)
 ```
+
+**Training**
 
 Example training configuration: [`configs/ultralytics/train_yolo12l.yaml`](configs/ultralytics/train_yolo12l.yaml). Update the dataset root (`path`) in [`configs/ultralytics/data.yaml`](configs/ultralytics/data.yaml) first.
 
@@ -69,11 +73,16 @@ For more options, see the [Ultralytics documentation](https://docs.ultralytics.c
 
 File: `yolo-nas/yolo_nas_l.pth`
 
+**Running inference**
+
 ```python
 from super_gradients.training import models
 
 model = models.get("yolo_nas_l", num_classes=1, checkpoint_path="yolo-nas/yolo_nas_l.pth")
+results = model.predict("image.jpg")
 ```
+
+**Training**
 
 Training script used for FishDet-M: [`configs/yolo_nas/train_yolo_nas_l.py`](configs/yolo_nas/train_yolo_nas_l.py). Point `--dataset-root` to your FishDet-M dataset in YOLO format (`images/` and `labels/` folders).
 
@@ -98,7 +107,18 @@ The following MMDetection base configs were used.
 | Deformable DETR | `mmdet/def_detr/def_detr.pth` | `deformable-detr_r50_16xb2-50e_coco` |
 | SSDlite | `mmdet/mobilenetv2_ssd/mobilenetv2_ssd.pth` | `ssdlite_mobilenetv2-scratch_8xb24-600e_coco` |
 
-The full configs used for FishDet-M are in [`configs/mmdet/`](configs/mmdet/), one per model. Set `data_root` to your FishDet-M COCO dataset folder. Example, from an [MMDetection 3.x](https://github.com/open-mmlab/mmdetection) installation:
+The full configs used for FishDet-M are in [`configs/mmdet/`](configs/mmdet/), one per model. Set `data_root` to your FishDet-M COCO dataset folder. Examples assume an [MMDetection 3.x](https://github.com/open-mmlab/mmdetection) installation.
+
+**Running inference**
+
+```python
+from mmdet.apis import DetInferencer
+
+inferencer = DetInferencer(model="configs/mmdet/faster_rcnn.py", weights="mmdet/faster_rcnn/faster_rcnn.pth")
+results = inferencer("image.jpg", out_dir="outputs")
+```
+
+**Training and evaluation**
 
 ```bash
 # train
