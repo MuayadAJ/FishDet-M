@@ -57,6 +57,37 @@ Robotic Systems (KUCARS), Abu Dhabi, United Arab Emirates</p>
     </div>
   </div>
 </section>
+
+
+<section class="section">
+  <div class="container">
+    <h2 class="title is-3">Abstract</h2>
+    <p class="content has-text-justified">
+      Accurate fish detection in underwater imagery is essential for ecological monitoring, aquaculture automation, and robotic perception. However, practical deployment remains limited by fragmented datasets, heterogeneous imaging conditions, and inconsistent evaluation protocols. To address these gaps, we present <em>FishDet-M</em>, a large-scale unified benchmark for fish detection, comprising 13 publicly available datasets spanning diverse aquatic environments including marine, brackish, occluded, and aquarium scenes. All data are harmonized using COCO-style bounding box annotations, enabling consistent evaluation across heterogeneous sources.
+    </p>
+    <p class="content has-text-justified">
+      We systematically benchmark 28 contemporary object detection models, covering the YOLOv8 to YOLO12 series, as well as R-CNN and Transformer-based models. Evaluations are conducted using standard metrics including mAP, mAP@50, and mAP@75, along with scale-specific metrics (AP<sub>S</sub>, AP<sub>M</sub>, AP<sub>L</sub>) and inference profiling in terms of latency and parameter count. Under default training configurations, results highlight the favorable trade-off between accuracy and efficiency offered by YOLO12x and YOLO11m, while Transformer-based models exhibit reduced performance on small objects. A leave-one-source-out evaluation further shows that detectors trained on FishDet-M transfer to sources excluded from training, with performance depending on the target source, highlighting the value of local validation before ecological deployment.
+    </p>
+    <p class="content has-text-justified">
+      FishDet-M establishes a standardized and reproducible platform to evaluate fish detection in complex aquatic scenes. All datasets, pretrained models, and evaluation tools are publicly available to facilitate future research in underwater computer vision and ecological monitoring.
+    </p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <h2 class="title is-3">Dataset Examples</h2>
+    <figure class="image">
+      <img src="static/images/fig_samples.jpg" alt="Example images from FishDet-M">
+      <figcaption class="has-text-centered mt-2">
+        Representative examples from FishDet-M illustrating visual diversity and detection challenges, including blurry fish, close-up views, occlusion, dense fish groups, lighting degradation, haze, and small targets.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
 <section class="section hero is-light" id="demo">
   <div class="container">
     <h2 class="title is-3 has-text-centered">FishDet-M App Demo</h2>
@@ -82,28 +113,6 @@ Robotic Systems (KUCARS), Abu Dhabi, United Arab Emirates</p>
   </div>
 </section>
 
-
-<section class="section">
-  <div class="container">
-    <h2 class="title is-3">Abstract</h2>
-    <p class="content has-text-justified">
-      <strong>FishDet-M</strong> introduces the first unified benchmark for underwater fish detection, combining 13 real-world datasets into a standardized COCO format. It supports robust model evaluation across varying aquatic environments and incorporates CLIP-based semantic guidance for intelligent model selection. The benchmark includes 28 state-of-the-art models, highlighting the superior performance of the YOLOv12 family, especially YOLO12x. FishDet-M enables reproducible research and paves the way for real-time marine monitoring, aquaculture automation, and underwater ecological analysis.
-    </p>
-  </div>
-</section>
-
-
-<section class="section">
-  <div class="container">
-    <h2 class="title is-3">Dataset Examples</h2>
-    <figure class="image">
-      <img src="static/images/fig_samples.jpg" alt="Example images from FishDet-M">
-      <figcaption class="has-text-centered mt-2">
-        Representative examples from FishDet-M illustrating visual diversity and detection challenges, including blurry fish, close-up views, occlusion, dense fish groups, lighting degradation, haze, and small targets.
-      </figcaption>
-    </figure>
-  </div>
-</section>
 
 <section class="section">
   <div class="container">
